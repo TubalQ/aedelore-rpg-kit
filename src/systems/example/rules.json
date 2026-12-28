@@ -1,0 +1,122 @@
+{
+  "willpower": {
+    "min": 0,
+    "max": 3,
+    "start": 3,
+    "longRestGain": 1
+  },
+  "bleed": {
+    "max": 6
+  },
+  "weakened": {
+    "max": 6
+  },
+  "worthiness": {
+    "min": -10,
+    "max": 10
+  },
+  "gold": {
+    "max": 9999
+  },
+  "food": {
+    "values": [
+      0,
+      6,
+      10
+    ]
+  },
+  "weaponSlots": 3,
+  "maxPointsPerFieldViaXp": 10,
+  "rest": {
+    "short": {
+      "hpDice": "1D6",
+      "hpFull": false,
+      "arcanaGain": 2,
+      "arcanaFull": false,
+      "weakenedDown": 1,
+      "weakenedClear": false,
+      "refillTransforms": false,
+      "note": "An hour without fighting, as often as the DM allows.",
+      "noteSv": "En timme utan strid, så ofta DM:n tillåter."
+    },
+    "long": {
+      "hpDice": "",
+      "hpFull": true,
+      "arcanaGain": 0,
+      "arcanaFull": true,
+      "weakenedDown": 0,
+      "weakenedClear": true,
+      "refillTransforms": true,
+      "note": "Eight hours in a safe place, once per 24 hours.",
+      "noteSv": "Åtta timmar på en säker plats, en gång per dygn."
+    },
+    "bleedingBlocks": true,
+    "dmReleasesLong": true
+  },
+  "steal": {
+    "skill": "Sleight of Hand",
+    "against": "Perception",
+    "minSkill": 1,
+    "dcBase": 10,
+    "dcMin": 13,
+    "bonusAttribute": "",
+    "bonusDivisor": 2,
+    "bonusClasses": [],
+    "bagOpenMinutes": 5
+  },
+  "shop": {
+    "silverPerGold": 100,
+    "copperPerSilver": 100,
+    "discountFrom": 7,
+    "discountPercent": 10,
+    "surchargeBelow": 0,
+    "surchargePercent": 25,
+    "repairPercent": 50,
+    "sellPercent": 50,
+    "priceSpreadPercent": 15,
+    "share": {
+      "small": 50,
+      "medium": 60,
+      "large": 75
+    },
+    "stock": {
+      "small": {
+        "min": 1,
+        "max": 2
+      },
+      "medium": {
+        "min": 1,
+        "max": 3
+      },
+      "large": {
+        "min": 2,
+        "max": 4
+      }
+    },
+    "potionStock": {
+      "small": {
+        "min": 2,
+        "max": 4
+      },
+      "medium": {
+        "min": 3,
+        "max": 6
+      },
+      "large": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    "dealPercent": {
+      "min": 25,
+      "max": 40
+    },
+    "haggle": {
+      "skill": "Persuasion",
+      "dc": 12,
+      "percent": 10,
+      "failPercent": 10
+    },
+    "merchants": []
+  }
+}

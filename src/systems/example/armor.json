@@ -1,0 +1,87 @@
+{
+  "armor": [
+    {
+      "name": "Cloth",
+      "bodypart": "chest",
+      "type": "Cloth",
+      "hp": 4,
+      "ac": 0,
+      "disadvantage": null,
+      "shop": "small"
+    },
+    {
+      "name": "Leather",
+      "bodypart": "chest",
+      "type": "Light",
+      "hp": 8,
+      "ac": 1,
+      "disadvantage": null,
+      "shop": "small"
+    },
+    {
+      "name": "Chainmail",
+      "bodypart": "chest",
+      "type": "Heavy",
+      "hp": 16,
+      "ac": 3,
+      "disadvantage": "-1 Stealth",
+      "shop": "large"
+    }
+  ],
+  "shields": [
+    {
+      "name": "Shield",
+      "hp": 10,
+      "ac": 2,
+      "damage": "1d4",
+      "disadvantage": null,
+      "shop": "large"
+    }
+  ],
+  "baseAc": 10,
+  "bodyParts": [
+    "head",
+    "chest",
+    "legs"
+  ],
+  "bodyPartLabels": {
+    "head": {
+      "labelSv": "Huvud",
+      "labelEn": "Head"
+    },
+    "chest": {
+      "labelSv": "Bröst",
+      "labelEn": "Chest"
+    },
+    "legs": {
+      "labelSv": "Ben",
+      "labelEn": "Legs"
+    }
+  },
+  "weights": [
+    "Cloth",
+    "Light",
+    "Medium",
+    "Heavy"
+  ],
+  "wearSlots": [
+    {
+      "name": "necklace",
+      "labelSv": "Halsband",
+      "labelEn": "Necklace",
+      "limit": 1
+    },
+    {
+      "name": "ring",
+      "labelSv": "Ring",
+      "labelEn": "Ring",
+      "limit": 2
+    },
+    {
+      "name": "trinket",
+      "labelSv": "Trinket",
+      "labelEn": "Trinket",
+      "limit": 2
+    }
+  ]
+}

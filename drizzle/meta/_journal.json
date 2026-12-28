@@ -1,0 +1,832 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1785151497077,
+      "tag": "0000_baseline",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794759890836,
+      "tag": "0001_sync_with_prod",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794759969934,
+      "tag": "0002_wiki_slug_live",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794761617503,
+      "tag": "0003_wiki_search_no_spoilers",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795705891737,
+      "tag": "0004_campaign_items_session_status_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795706004115,
+      "tag": "0005_accounts_auth_sessions_user_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795706064605,
+      "tag": "0006_wiki_search_nested_spoilers",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795713651760,
+      "tag": "0007_palette_text_contrast",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795715290980,
+      "tag": "0008_login_history_device",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795715989455,
+      "tag": "0009_palette_tint_contrast",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795717382774,
+      "tag": "0010_palette_stacked_tint",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795717824811,
+      "tag": "0011_data_size_caps",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795724946784,
+      "tag": "0012_session_character_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795732484814,
+      "tag": "0013_users_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795732649279,
+      "tag": "0014_attribute_terms_in_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795734566892,
+      "tag": "0015_stash_kind_npc",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795762712123,
+      "tag": "0016_creatures_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795779987430,
+      "tag": "0017_wiki_page_aliases",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795780442925,
+      "tag": "0018_rules_text_and_creature_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795784689796,
+      "tag": "0019_stash_kind_enemy",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795784955817,
+      "tag": "0020_stash_kind_place",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795861542574,
+      "tag": "0021_creature_texts_english",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795862945479,
+      "tag": "0022_wiki_v1_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795869647169,
+      "tag": "0023_wiki_v1_app_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795884075125,
+      "tag": "0024_void_corruption_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795910880572,
+      "tag": "0025_system_data_history_and_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795918344238,
+      "tag": "0026_game_term_labels_in_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795918369499,
+      "tag": "0027_rules_texts_data_wins",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1795943549821,
+      "tag": "0028_data_bytes",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1795950463289,
+      "tag": "0029_wiki_tables_data_wins",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796858733218,
+      "tag": "0030_display_name",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796858743457,
+      "tag": "0031_session_started",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796858763219,
+      "tag": "0032_campaign_transfers",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796858824597,
+      "tag": "0033_wiki_books_gm_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796858825969,
+      "tag": "0034_wiki_gm_book_ready_to_play",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796858838644,
+      "tag": "0035_app_settings_contact",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796858999439,
+      "tag": "0036_item_costs_in_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796859000807,
+      "tag": "0037_wiki_tables_from_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796859037713,
+      "tag": "0038_rules_block",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796859075183,
+      "tag": "0039_rules_texts_answers",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796920536668,
+      "tag": "0040_palette_label",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796987658901,
+      "tag": "0041_potions_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796987660259,
+      "tag": "0042_restore_v1_inventory",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796994012017,
+      "tag": "0043_rules_rest",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1797001400367,
+      "tag": "0044_coins_silver_copper",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1797006637282,
+      "tag": "0045_campaign_thefts",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797006674836,
+      "tag": "0046_steal_rules_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1797018394195,
+      "tag": "0047_campaign_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1797018395637,
+      "tag": "0048_shop_rules_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1797034461770,
+      "tag": "0049_inventory_row_ids",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797037370312,
+      "tag": "0050_potion_prices",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1797065486770,
+      "tag": "0051_starting_gear_owned",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1797067629046,
+      "tag": "0052_steal_quest_items_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1797069335131,
+      "tag": "0053_shop_repair_percent",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1797075758417,
+      "tag": "0054_legacy_gear_provenance",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1797075870155,
+      "tag": "0055_shop_log_sell",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797075871553,
+      "tag": "0056_shop_sell_rules_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1797088787737,
+      "tag": "0057_potion_caps",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1797088789115,
+      "tag": "0058_steal_bag_minutes",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1797157297067,
+      "tag": "0059_custom_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1797159695436,
+      "tag": "0060_custom_shop_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1797270174426,
+      "tag": "0061_bestiary_world",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1797276677732,
+      "tag": "0062_wiki_swedish",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797280979588,
+      "tag": "0063_bestiary_swedish",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1797287886202,
+      "tag": "0064_wiki_place_texts",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1797329854596,
+      "tag": "0065_wiki_swedish_world",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1797329854597,
+      "tag": "0066_wiki_swedish_lore",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1797329854598,
+      "tag": "0067_wiki_swedish_adventures",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1797332160897,
+      "tag": "0068_rules_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1797333610926,
+      "tag": "0069_ability_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1797340919306,
+      "tag": "0070_wiki_swedish_scripture",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1797343358321,
+      "tag": "0071_wiki_swedish_word_fixes",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1797345965456,
+      "tag": "0072_natural_abilities_rule",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1797351253001,
+      "tag": "0073_campaign_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1797358924837,
+      "tag": "0074_wiki_text_fixes",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1797361509939,
+      "tag": "0075_wiki_swedish_units",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1797409773350,
+      "tag": "0076_wiki_sv_handout_translations",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1797410763664,
+      "tag": "0077_wiki_derived_summaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1797413854685,
+      "tag": "0078_wiki_summaries_from_prose",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1797417265374,
+      "tag": "0079_wiki_summaries_by_section",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1797431366348,
+      "tag": "0080_campaign_chat_paused",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1797508689523,
+      "tag": "0081_shop_stock",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1797509607756,
+      "tag": "0082_shop_visit_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1797509993792,
+      "tag": "0083_shop_visit_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1797511359614,
+      "tag": "0084_potion_use",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1797511361036,
+      "tag": "0085_potion_use_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1797519932098,
+      "tag": "0086_potion_price_drop",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1797525799447,
+      "tag": "0087_ready_campaigns",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1797525805668,
+      "tag": "0088_ready_campaigns_wiki",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1797550680159,
+      "tag": "0089_remove_two_creatures",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1797552327194,
+      "tag": "0090_retire_classes_religion",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1797557593084,
+      "tag": "0091_wish_dm_interprets",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1797582376009,
+      "tag": "0092_wiki_fact_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1797583890321,
+      "tag": "0093_weakened_six_d10",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1797597776189,
+      "tag": "0094_wiki_proofread",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1797599277557,
+      "tag": "0095_wiki_intro_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1797600996531,
+      "tag": "0096_wiki_proofread_follow_up",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1797601143528,
+      "tag": "0097_wiki_people_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1797603352978,
+      "tag": "0098_wiki_guide_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1797605434764,
+      "tag": "0099_wiki_glossary_sources",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1797606967688,
+      "tag": "0100_wiki_glossary_source_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1797610682625,
+      "tag": "0101_book_downloads",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1797610683795,
+      "tag": "0102_landing_cover",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1797613912742,
+      "tag": "0103_wiki_creature_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1797622097786,
+      "tag": "0104_landing_book_size",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1797626969176,
+      "tag": "0105_wiki_map_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1797629302344,
+      "tag": "0106_book_downloads_swedish",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1797629303423,
+      "tag": "0107_landing_book_swedish",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1797632728094,
+      "tag": "0108_wiki_place_page",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1797678923558,
+      "tag": "0109_landing_book_place",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1797768316696,
+      "tag": "0110_landing_seo",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1797770842908,
+      "tag": "0111_landing_seo_swedish",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1797775321938,
+      "tag": "0112_campaign_lang_spanish",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1797776759034,
+      "tag": "0113_wiki_translations",
+      "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1797779522828,
+      "tag": "0114_system_data_translations",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1797784792560,
+      "tag": "0115_wiki_translations_hidden_text",
+      "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1797802979023,
+      "tag": "0116_book_downloads_per_language",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1797803274534,
+      "tag": "0117_landing_book_editions",
+      "breakpoints": true
+    }
+  ]
+}

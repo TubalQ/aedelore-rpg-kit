@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "idx_users_display_name_lower" ON "users" USING btree (lower("username"));--> statement-breakpoint
+ALTER TABLE "users" ADD CONSTRAINT "users_display_name_shape" CHECK ("users"."username" IS NULL OR (char_length("users"."username") BETWEEN 2 AND 24 AND strpos("users"."username", '@') = 0));

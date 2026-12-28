@@ -1,0 +1,1 @@
+ALTER TABLE "campaigns" ADD COLUMN "chat_paused" boolean DEFAULT false NOT NULL;

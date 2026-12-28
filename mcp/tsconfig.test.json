@@ -1,0 +1,9 @@
+{
+  // The type check of the tests (deploy/test.sh): tsconfig.json leaves them out
+  // of dist/, and tsx strips their types without checking them.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "exclude": ["node_modules", "dist"]
+}

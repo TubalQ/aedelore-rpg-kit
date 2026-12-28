@@ -1,0 +1,2 @@
+ALTER TABLE "campaign_items" ADD CONSTRAINT "campaign_items_kind_check" CHECK ("campaign_items"."kind" IN ('quest', 'equipment'));--> statement-breakpoint
+ALTER TABLE "game_sessions" ADD CONSTRAINT "game_sessions_status_check" CHECK ("game_sessions"."status" IN ('active', 'locked'));

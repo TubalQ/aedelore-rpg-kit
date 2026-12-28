@@ -1,0 +1,67 @@
+{
+  "wiki": { "book": "bestiary", "after": "Threat Level" },
+  "notes": [
+    "A creature's values should sit inside the bands of its tier; the editor warns when they do not.",
+    "Block only with a shield."
+  ],
+  "swarmSize": 5,
+  "tiers": [
+    {
+      "id": "minor",
+      "labelSv": "Liten",
+      "labelEn": "Minor",
+      "hp": { "min": 4, "max": 10 },
+      "armorHp": { "min": 0, "max": 2 },
+      "atk": 1,
+      "damage": { "min": "1d4", "max": "1d6" },
+      "dodge": 1,
+      "parry": 1,
+      "toughness": 0
+    },
+    {
+      "id": "standard",
+      "labelSv": "Vanlig",
+      "labelEn": "Standard",
+      "hp": { "min": 10, "max": 25 },
+      "armorHp": { "min": 2, "max": 5 },
+      "atk": 3,
+      "damage": { "min": "1d6", "max": "2d6" },
+      "dodge": 2,
+      "parry": 3,
+      "toughness": 2
+    },
+    {
+      "id": "boss",
+      "labelSv": "Boss",
+      "labelEn": "Boss",
+      "hp": null,
+      "armorHp": null,
+      "atk": null,
+      "damage": null,
+      "dodge": null,
+      "parry": null,
+      "toughness": null,
+      "note": "No HP cap: the fight is won by a victory condition of its own."
+    }
+  ],
+  "morales": [
+    { "id": "low", "labelSv": "Låg", "labelEn": "Low" },
+    { "id": "high", "labelSv": "Hög", "labelEn": "High" }
+  ],
+  "creatures": [
+    {
+      "slug": "wolf",
+      "name": "Wolf",
+      "nameSv": "Varg",
+      "tier": "minor",
+      "swarmTier": "standard",
+      "hp": 8,
+      "armor": null,
+      "attacks": [{ "name": "Bite", "atk": 1, "damage": "1d6", "range": 1, "note": null }],
+      "reactions": { "dodge": 2, "parry": 0, "toughness": 0, "block": null },
+      "traits": ["Pack: wolves attack together and flee when half the pack is down."],
+      "morale": "low",
+      "victory": null
+    }
+  ]
+}

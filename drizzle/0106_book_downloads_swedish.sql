@@ -1,0 +1,2 @@
+ALTER TABLE "book_downloads" ADD COLUMN "count_sv" integer DEFAULT 0 NOT NULL;--> statement-breakpoint
+ALTER TABLE "book_downloads" ADD CONSTRAINT "book_downloads_count_sv_check" CHECK ("book_downloads"."count_sv" BETWEEN 0 AND "book_downloads"."count");

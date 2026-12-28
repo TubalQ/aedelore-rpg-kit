@@ -1,0 +1,28 @@
+{
+  "potions": [
+    {
+      "id": "healing-draught",
+      "name": "Healing Draught",
+      "labelSv": "Läkedryck",
+      "labelEn": "Healing Draught",
+      "effect": "Restores 1D6 HP.",
+      "effectSv": "Ger tillbaka 1D6 HP.",
+      "start": 1,
+      "max": 0,
+      "use": { "hpDice": "1D6" }
+    },
+    {
+      "id": "mana-tonic",
+      "name": "Mana Tonic",
+      "labelSv": "Manatonikum",
+      "labelEn": "Mana Tonic",
+      "effect": "Restores 5 Arcana.",
+      "effectSv": "Ger tillbaka 5 Arcana.",
+      "start": 0,
+      "classStart": [{ "class": "Wizard", "count": 1 }],
+      "onlyClasses": ["Wizard"],
+      "max": 3,
+      "use": { "arcana": 5 }
+    }
+  ]
+}

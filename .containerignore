@@ -1,0 +1,16 @@
+node_modules
+.next
+.env
+.env.*
+.git
+.gitignore
+mcp
+**/*.tar.gz
+Containerfile.app
+tsconfig.tsbuildinfo
+next-env.d.ts
+*.tsbuildinfo
+# Nested node_modules stay out of the build context.
+**/node_modules
+# The operator bundles are made by the build (npm run build:ops), never copied in.
+scripts/*.bundle.mjs

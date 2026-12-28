@@ -1,0 +1,80 @@
+{
+  "weapons": [
+    {
+      "name": "Sword",
+      "type": "Martial Melee",
+      "subtype": "Martial Melee",
+      "ability": "Strength",
+      "bonus": "+0",
+      "damage": "1d8",
+      "range": "1",
+      "break": 5,
+      "shop": "medium"
+    },
+    {
+      "name": "Axe",
+      "type": "Martial Melee",
+      "subtype": "Martial Melee",
+      "ability": "Strength",
+      "bonus": "+0",
+      "damage": "1d8",
+      "range": "1",
+      "break": 5,
+      "shop": "medium"
+    },
+    {
+      "name": "Dagger",
+      "type": "Simple Melee",
+      "subtype": "Simple Melee",
+      "ability": "Dexterity",
+      "bonus": "+0",
+      "damage": "1d4",
+      "range": "1",
+      "break": 4,
+      "shop": "small"
+    },
+    {
+      "name": "Bow",
+      "type": "Ranged",
+      "subtype": "Ranged",
+      "ability": "Dexterity",
+      "bonus": "+0",
+      "damage": "1d6",
+      "range": "20/40",
+      "break": 3,
+      "shop": "medium"
+    },
+    {
+      "name": "Staff",
+      "type": "Simple Melee",
+      "subtype": "Simple Melee",
+      "ability": "Strength",
+      "bonus": "+0",
+      "damage": "1d6",
+      "range": "1",
+      "break": 4,
+      "shop": "small"
+    }
+  ],
+  "ammunition": [
+    {
+      "name": "Arrows (20)",
+      "cost": "1 gold",
+      "shop": "small"
+    }
+  ],
+  "categories": [
+    "Simple Melee",
+    "Martial Melee",
+    "Ranged"
+  ],
+  "subtypes": [
+    "Simple Melee",
+    "Martial Melee",
+    "Ranged"
+  ],
+  "abilities": [
+    "Strength",
+    "Dexterity"
+  ]
+}

@@ -1,0 +1,3 @@
+ALTER TABLE "campaign_items" ADD CONSTRAINT "campaign_items_data_size" CHECK (octet_length("campaign_items"."data"::text) <= 4194304);--> statement-breakpoint
+ALTER TABLE "characters" ADD CONSTRAINT "characters_data_size" CHECK (octet_length("characters"."data"::text) <= 4194304);--> statement-breakpoint
+ALTER TABLE "game_sessions" ADD CONSTRAINT "game_sessions_data_size" CHECK (octet_length("game_sessions"."data"::text) <= 4194304);

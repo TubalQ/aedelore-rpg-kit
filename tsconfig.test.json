@@ -1,0 +1,9 @@
+{
+  // The type check of the tests (deploy/test.sh): tsconfig.json leaves them out
+  // of the build, and vitest strips their types without checking them.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "exclude": ["node_modules", "mcp"]
+}

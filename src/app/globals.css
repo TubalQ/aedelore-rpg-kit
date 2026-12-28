@@ -1,0 +1,744 @@
+@import "tailwindcss";
+
+@theme {
+  /* Default (dark-glass, lifted): backgrounds spread across a wider lightness
+     band so surfaces and borders separate instead of reading as one black field. */
+  --color-bg-base: #10101a;
+  --color-bg-surface: #191926;
+  --color-bg-elevated: #232333;
+  --color-bg-overlay: #2e2e42;
+
+  --color-text-base: #ecebe8;
+  --color-text-muted: #a8a7a4;
+  --color-text-faint: #83838a;
+
+  --color-accent-gold: #d0af52;
+  --color-accent-gold-dim: #8b7534;
+  --color-accent-purple: #8a6ccb;
+  /* Text on accent-purple; set per palette by withOnAccent (themes.ts). */
+  --color-on-accent-purple: #0b0a10;
+  --color-accent-blue: #4a90d9;
+  --color-accent-green: #4caf50;
+  --color-accent-cyan: #4dd0e1;
+  --color-accent-red: #e74c3c;
+
+  --color-border: #3a3a4a;
+  --color-border-hover: #4c4c60;
+
+  --font-display: "Crimson Text", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-base);
+}
+
+::selection {
+  background-color: var(--color-accent-purple);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+/* Lore reads like a tome: serif body (Crimson Text), a comfortable measure.
+   Ink follows the theme token so it stays legible on a light palette too - a
+   hardcoded light grey vanished on parchment. */
+.wiki-content {
+  max-width: 68ch;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.8;
+  color: var(--color-text-base);
+  /* A long run without spaces (a chant, a row of runes) breaks instead of
+     pushing the page sideways on a phone. */
+  overflow-wrap: anywhere;
+}
+
+.wiki-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: var(--color-text-base);
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
+}
+
+.wiki-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-text-base);
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.wiki-content p {
+  color: inherit;
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+}
+
+/* A section's anchor (lib/wiki/headings.ts) lands below the sticky wiki
+   header: two rows on a phone, one from md. */
+.wiki-content [id] {
+  scroll-margin-top: 7rem;
+}
+@media (min-width: 48rem) {
+  .wiki-content [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+/* A section a table of contents link moved the focus to (TocLinks): the
+   focus is for the keyboard and screen readers, the heading needs no ring. */
+.wiki-content h2[tabindex="-1"]:focus,
+.wiki-content h3[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* The table of contents in the sidebar lists the text behind a book's closed
+   spoiler notice (GmNotice): it shows when the reader opens the text. */
+body:has(details[data-gm-gate]:not([open])) .wiki-toc-sidebar {
+  display: none;
+}
+
+/* Lead-in: the opening paragraph gets a touch more presence; the second half
+   of a page split around a creature's stats has none. */
+.wiki-content:not(.wiki-content--cont) > p:first-of-type {
+  font-size: 1.24rem;
+  color: var(--color-text-base);
+}
+
+.wiki-content strong {
+  color: var(--color-text-base);
+}
+
+.wiki-content a {
+  color: var(--color-accent-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wiki-content a:hover {
+  color: var(--color-accent-gold-dim);
+}
+
+.wiki-content ul, .wiki-content ol {
+  color: inherit;
+  padding-left: 1.5rem;
+  margin-bottom: 1.15rem;
+}
+
+/* Tailwind's reset takes the markers away. */
+.wiki-content ul {
+  list-style: disc;
+}
+
+.wiki-content ol {
+  list-style: decimal;
+}
+
+.wiki-content li {
+  margin-bottom: 0.25rem;
+}
+
+.wiki-content hr {
+  border-color: var(--color-border);
+  margin: 1.5rem 0;
+}
+
+.wiki-content blockquote {
+  border-left: 3px solid var(--color-accent-gold-dim);
+  padding-left: 1rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+.wiki-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  /* Editors can create arbitrarily wide tables (stat blocks and the like):
+     scroll the table itself instead of forcing the page to scroll on mobile. */
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  /* The table scrolls in itself: its cells keep whole words, not split letter by letter. */
+  overflow-wrap: normal;
+}
+
+.wiki-content th, .wiki-content td {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  /* Tables (statblocks, data) stay in the UI sans for tight legibility. */
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+.wiki-content th {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-base);
+}
+
+.wiki-content td {
+  color: var(--color-text-muted);
+}
+
+/* The editor keeps the text of a table cell or list item in a paragraph.
+   A lone one must look like bare text there, as in pages written before
+   (see src/lib/wiki/round-trip.ts). */
+.wiki-content td > p:only-child,
+.wiki-content th > p:only-child,
+.wiki-content li > p {
+  margin-bottom: 0;
+}
+
+/* Bold link text is gold whichever way it is nested (<strong><a> or
+   <a><strong>): the editor writes <strong> outside. */
+.wiki-content a strong {
+  color: inherit;
+}
+
+.wiki-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  margin: 1rem 0;
+  cursor: zoom-in;
+  transition: filter 150ms ease;
+}
+
+.wiki-content img:hover {
+  filter: brightness(1.15);
+}
+
+.wiki-content .spoiler {
+  margin: 1rem 0;
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.wiki-content .spoiler .spoiler-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: rgba(120, 30, 30, 0.2);
+  border: 1px solid rgba(120, 30, 30, 0.4);
+  border-radius: 0.375rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.wiki-content .spoiler .spoiler-header:hover {
+  background: rgba(120, 30, 30, 0.35);
+}
+/* An open-able block is a <details> built on the server (lib/wiki/prepare.ts):
+   no marker, and the lock in its summary opens with it. */
+.wiki-content .spoiler > summary.spoiler-header {
+  list-style: none;
+}
+.wiki-content .spoiler > summary.spoiler-header::-webkit-details-marker {
+  display: none;
+}
+.wiki-content .spoiler .spoiler-icon::before {
+  content: "\1F512";
+}
+.wiki-content .spoiler[open] > summary .spoiler-icon::before {
+  content: "\1F513";
+}
+
+.wiki-content .spoiler.collapsed .spoiler-body {
+  display: none;
+}
+
+.wiki-content .spoiler .spoiler-body {
+  padding: 0.75rem;
+  border-left: 3px solid rgba(120, 30, 30, 0.5);
+  background: rgba(120, 30, 30, 0.08);
+  margin-top: 0.25rem;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 150ms ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(1rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-toast-in {
+  animation: toast-in 200ms ease-out;
+}
+
+/* ============================================================================
+   Character sheet: "classic ledger" look.
+   Scoped to `.sheet-classic` so the palette/type swap never leaks into the rest
+   of the app. Overriding the Tailwind @theme tokens here means the existing
+   section components inherit the new palette without per-element restyling.
+   ========================================================================== */
+.sheet-classic {
+  /* Inherit the app palette (no colour-token overrides) so the sheet blends with
+     the rest of Aedelore and follows the active theme. Only the sheet-specific
+     hairline + semantic colours are defined, mapped onto the app's own accents. */
+  --cs-gold-rule: var(--color-accent-gold-dim);
+  --cs-gold-bright: var(--color-accent-gold);
+  --cs-fainter: var(--color-text-faint);
+  --cs-line-soft: var(--color-border);
+  --cs-line-softer: var(--color-border);
+  --cs-hp: var(--color-accent-green);
+  --cs-arcana: var(--color-accent-purple);
+  --cs-will: var(--color-accent-blue);
+  --cs-danger: var(--color-accent-red);
+  --cs-ok: var(--color-accent-green);
+  /* Warm in-between states on the top band (HP under 60 %, a rising counter,
+     worthiness), and the food counter. Dark palettes keep the light tones;
+     a light palette gets darker ones below. */
+  --cs-warn: #d8b36a;
+  --cs-caution: #d18b5a;
+  --cs-food: #d8b06a;
+  /* The purse's silver and copper; gold is the accent gold. */
+  --cs-silver: #c3c7cf;
+  --cs-copper: #d9906a;
+  /* Same faces as the rest of Aedelore: app body font (Inter) + active theme
+     display font (Crimson Text on the default theme) for labels and numbers. */
+  --font-heading: var(--font-display);
+  --font-serif: var(--font-body);
+  font-family: var(--font-body);
+  color: var(--color-text-base);
+}
+
+/* framed sheet: a quiet dim-gold ledger frame that reads with the app, not over it */
+.cs-sheet {
+  background: var(--color-bg-surface);
+  border-top: 3px double var(--cs-gold-rule);
+  border-bottom: 3px double var(--cs-gold-rule);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* identity header */
+.cs-eyebrow { font-family: var(--font-heading); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-text-faint); font-variant-numeric: tabular-nums; }
+.cs-name { font-family: var(--font-heading); font-weight: 300; line-height: 1; letter-spacing: 0.02em; color: var(--color-text-base); font-size: clamp(34px, 11vw, 46px); overflow-wrap: anywhere; min-width: 0; }
+.cs-kind { font-family: var(--font-heading); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--color-text-faint); }
+.cs-rule { height: 1px; background: var(--cs-gold-rule); }
+
+/* section rule-head: hairline, CAPS, hairline (or a right-side control) */
+.cs-rulehead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.cs-rulehead > .hr { height: 1px; background: var(--color-border); }
+.cs-rulehead > .lbl { font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--color-accent-gold); white-space: nowrap; }
+.cs-rulehead > .lbl .n { color: var(--color-text-faint); font-size: 10px; }
+.cs-rulehead > .r { justify-self: end; }
+
+/* borderless section on the shared sheet surface */
+.cs-section { border: none; background: transparent; padding: 0; }
+
+/* pip bars (vitals) */
+.cs-pips { display: flex; gap: 3px; }
+.cs-pip { flex: 1 1 0; height: 14px; border: 1px solid var(--color-border); background: transparent; }
+.cs-pip.on { }
+
+/* stepper buttons */
+.cs-step { width: 26px; height: 26px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-base); font-family: var(--font-heading); font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.cs-step:hover { border-color: var(--cs-gold-rule); color: var(--cs-gold-bright); }
+.cs-mini-step { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+/* Touch screens at the game table: steppers get finger-sized hit areas. */
+@media (pointer: coarse) {
+  .cs-step { width: 40px; height: 40px; }
+  .cs-mini-step { width: 36px; height: 36px; }
+}
+
+/* tabs */
+.cs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; border-top: 1px solid var(--cs-line-soft); padding-top: 4px; }
+.cs-tab { padding: 11px 6px 9px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--color-text-faint); font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; cursor: pointer; }
+/* Three tabs on a phone: tighter, so they share a row where they can and wrap where they cannot. */
+@media (max-width: 639px) {
+  .cs-tabs { gap: 0 10px; }
+  .cs-tab { font-size: 11px; letter-spacing: 0.14em; padding: 10px 4px 8px; }
+}
+.cs-tab[aria-selected="true"] { color: var(--cs-gold-bright); border-bottom-color: var(--cs-gold-rule); }
+
+/* stat box (AC / worthiness / XP) */
+.cs-statbox { border: 1px solid var(--color-border); }
+.cs-statbox .row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 14px; border-bottom: 1px solid var(--cs-line-soft); }
+.cs-statbox .row:last-child { border-bottom: none; }
+.cs-statbox .k { font-family: var(--font-heading); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-faint); }
+.cs-statbox .v { font-family: var(--font-heading); font-size: 28px; line-height: 1; color: var(--color-text-base); font-variant-numeric: tabular-nums; }
+.cs-statbox .v.gold { color: var(--color-accent-gold); font-size: 22px; }
+
+/* numeric display helper */
+.cs-num { font-family: var(--font-heading); font-variant-numeric: tabular-nums; }
+
+/* Reskin the existing section components in place: strip the card chrome so they
+   read as parts of one sheet, and turn every section <h2> into a gold capital
+   label. Higher specificity than Tailwind's single-class utilities, so this wins
+   without touching the section files. Direct-child headers also get the
+   hairline-flanked rule-head treatment. */
+.sheet-classic section { border: none; background: transparent; padding: 0; }
+.sheet-classic section h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-accent-gold);
+}
+.sheet-classic section > h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.sheet-classic section > h2::before,
+.sheet-classic section > h2::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--color-border);
+}
+/* sub-headers (weapons / armor / shield etc.) stay quiet, not gold rules */
+.sheet-classic section h3 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--color-text-faint);
+}
+
+/* ============================================================================
+   Wiki: books that look like books.
+   Each book is a stood-up tome: bound spine with raised bands, leather cover
+   with grain + stamped gold title (or a cover image), and a fore-edge paper
+   block. Book colours (--lh/--ll leather, --lg gold) are fixed per book via the
+   .wb-* classes and are independent of the site theme, like real spines.
+   ========================================================================== */
+.wiki-shelf { perspective: 1600px; }
+
+.wikibook { display: block; position: relative; padding-bottom: 14px; text-decoration: none; }
+.wikibook::after {
+  content: ""; position: absolute; left: 12%; right: 6%; bottom: 0; height: 15px;
+  background: radial-gradient(50% 60% at 50% 50%, rgba(0,0,0,.55), transparent 72%);
+  filter: blur(2px); transition: opacity .35s, transform .35s; z-index: 0;
+}
+.wikibook:hover::after { transform: translateY(6px) scaleX(.9); opacity: .7; }
+
+/* MUST be display:block - these are <span>s (inline), and inline boxes ignore
+   width/height/padding-bottom, so the ratio would collapse to zero height. */
+.wikibook__block {
+  display: block; position: relative; width: 100%; height: 0; padding-bottom: 132%;
+  transform-style: preserve-3d; transform: rotateY(-11deg); transform-origin: left center;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.wikibook:hover .wikibook__block,
+.wikibook:focus-visible .wikibook__block { transform: rotateY(-4deg) translateY(-7px); }
+
+.wikibook__pages {
+  position: absolute; top: 2px; bottom: -5px; right: -7px; left: 10px; z-index: 0;
+  border-radius: 1px 3px 3px 1px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.25), transparent 12%),
+    repeating-linear-gradient(90deg, #efe7d0 0 1.2px, #dccfae 1.2px 2.4px);
+  box-shadow: 0 2px 3px rgba(0,0,0,.35);
+}
+.wikibook__pages::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(#e9cf86, #b9973f); opacity: .85;
+}
+
+.wikibook__cover {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: 2px 8px 8px 2px;
+  box-shadow:
+    inset 0 0 34px rgba(0,0,0,.5), inset -2px 0 8px rgba(0,0,0,.32),
+    inset 0 1px 0 rgba(255,255,255,.08), 0 3px 6px rgba(0,0,0,.5);
+  background:
+    radial-gradient(130% 90% at 30% 6%, rgba(255,255,255,.12), transparent 55%),
+    linear-gradient(158deg, var(--lh, #453052), var(--ll, #221334));
+}
+.wikibook__cover::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px; mix-blend-mode: soft-light; opacity: .55;
+}
+.wikibook__cover::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.12) 48%, transparent 56%);
+}
+
+.wikibook__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+.wikibook__spine {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 17px; z-index: 4;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.18) 42%, rgba(255,255,255,.09) 52%, rgba(0,0,0,.3) 100%),
+    repeating-linear-gradient(180deg, transparent 0 21px, rgba(0,0,0,.36) 21px 23px, rgba(255,255,255,.15) 23px 25px, transparent 25px 30px);
+}
+.wikibook__spine::after {
+  content: ""; position: absolute; right: -1px; top: 8px; bottom: 8px; width: 1px;
+  background: var(--lg, #e8c98f); opacity: .5;
+}
+
+.wikibook__frame {
+  position: absolute; inset: 12px 12px 12px 25px; z-index: 3;
+  border: 1.5px solid var(--lg, #e8c98f); opacity: .5; border-radius: 2px;
+}
+.wikibook__frame::before { content: ""; position: absolute; inset: 3px; border: .5px solid var(--lg, #e8c98f); opacity: .7; }
+
+.wikibook__inner {
+  position: absolute; inset: 12px 12px 12px 25px; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px 6px;
+}
+.wikibook__orn { color: var(--lg, #e8c98f); opacity: .75; font-size: 12px; line-height: 1; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.wikibook__title {
+  font-family: var(--font-display); color: var(--lg, #e8c98f); text-align: center;
+  font-size: clamp(12px, 2.4vw, 17px); line-height: 1.15; letter-spacing: .02em;
+  text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(255,255,255,.1);
+}
+
+.wikibook__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 34px 12px 13px 26px;
+  background: linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,.22) 66%, transparent);
+}
+.wikibook__cap-title {
+  font-family: var(--font-display); color: #f2e8ca; font-size: clamp(12px, 2.3vw, 16px);
+  line-height: 1.14; text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+
+/* per-book leather colours - a real shelf isn't one colour */
+.wb-ox  { --lh: #6a2634; --ll: #3a121b; --lg: #f0cf94; }
+.wb-for { --lh: #28492f; --ll: #122619; --lg: #e6d59a; }
+.wb-nav { --lh: #28385a; --ll: #111d33; --lg: #dcc98d; }
+.wb-aub { --lh: #453052; --ll: #221334; --lg: #e8c98f; }
+.wb-tan { --lh: #7a5430; --ll: #402815; --lg: #f7e3ad; }
+.wb-sla { --lh: #33414c; --ll: #19222b; --lg: #d3c79a; }
+
+@media (prefers-reduced-motion: reduce) { .wikibook__block { transition: none; } }
+
+/* Keyboard focus. Many controls use focus:outline-none for their mouse styling;
+   :focus-visible (keyboard) must still show where focus is (WCAG 2.4.7). */
+:is(a, button, summary, select, [role="button"], [role="tab"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent-gold) !important;
+  outline-offset: 2px;
+}
+
+/* Gold text with opacity falls under 4.5:1 on a light palette
+   (2.6-4.25:1). There these classes use the solid gold, which the palette
+   already sets to pass; dark palettes keep the translucent look. data-scheme
+   is set with data-theme (theme-script.tsx, theme-store.ts). */
+/* The same for every accent and text colour with opacity (the armor
+   penalty row was text-accent-red/80, 3.55:1). */
+:root[data-scheme="light"] .text-accent-gold\/60,
+:root[data-scheme="light"] .text-accent-gold\/70,
+:root[data-scheme="light"] .text-accent-gold\/75,
+:root[data-scheme="light"] .text-accent-gold\/80,
+:root[data-scheme="light"] .text-accent-gold\/90,
+:root[data-scheme="light"] .hover\:text-accent-gold\/60:hover,
+:root[data-scheme="light"] .hover\:text-accent-gold\/70:hover,
+:root[data-scheme="light"] .hover\:text-accent-gold\/75:hover,
+:root[data-scheme="light"] .hover\:text-accent-gold\/80:hover,
+:root[data-scheme="light"] .hover\:text-accent-gold\/90:hover {
+  color: var(--color-accent-gold);
+}
+:root[data-scheme="light"] .text-accent-green\/60,
+:root[data-scheme="light"] .text-accent-green\/70,
+:root[data-scheme="light"] .text-accent-green\/75,
+:root[data-scheme="light"] .text-accent-green\/80,
+:root[data-scheme="light"] .text-accent-green\/90,
+:root[data-scheme="light"] .hover\:text-accent-green\/60:hover,
+:root[data-scheme="light"] .hover\:text-accent-green\/70:hover,
+:root[data-scheme="light"] .hover\:text-accent-green\/75:hover,
+:root[data-scheme="light"] .hover\:text-accent-green\/80:hover,
+:root[data-scheme="light"] .hover\:text-accent-green\/90:hover {
+  color: var(--color-accent-green);
+}
+:root[data-scheme="light"] .text-accent-red\/60,
+:root[data-scheme="light"] .text-accent-red\/70,
+:root[data-scheme="light"] .text-accent-red\/75,
+:root[data-scheme="light"] .text-accent-red\/80,
+:root[data-scheme="light"] .text-accent-red\/90,
+:root[data-scheme="light"] .hover\:text-accent-red\/60:hover,
+:root[data-scheme="light"] .hover\:text-accent-red\/70:hover,
+:root[data-scheme="light"] .hover\:text-accent-red\/75:hover,
+:root[data-scheme="light"] .hover\:text-accent-red\/80:hover,
+:root[data-scheme="light"] .hover\:text-accent-red\/90:hover {
+  color: var(--color-accent-red);
+}
+:root[data-scheme="light"] .text-accent-purple\/60,
+:root[data-scheme="light"] .text-accent-purple\/70,
+:root[data-scheme="light"] .text-accent-purple\/75,
+:root[data-scheme="light"] .text-accent-purple\/80,
+:root[data-scheme="light"] .text-accent-purple\/90,
+:root[data-scheme="light"] .hover\:text-accent-purple\/60:hover,
+:root[data-scheme="light"] .hover\:text-accent-purple\/70:hover,
+:root[data-scheme="light"] .hover\:text-accent-purple\/75:hover,
+:root[data-scheme="light"] .hover\:text-accent-purple\/80:hover,
+:root[data-scheme="light"] .hover\:text-accent-purple\/90:hover {
+  color: var(--color-accent-purple);
+}
+:root[data-scheme="light"] .text-accent-blue\/60,
+:root[data-scheme="light"] .text-accent-blue\/70,
+:root[data-scheme="light"] .text-accent-blue\/75,
+:root[data-scheme="light"] .text-accent-blue\/80,
+:root[data-scheme="light"] .text-accent-blue\/90,
+:root[data-scheme="light"] .hover\:text-accent-blue\/60:hover,
+:root[data-scheme="light"] .hover\:text-accent-blue\/70:hover,
+:root[data-scheme="light"] .hover\:text-accent-blue\/75:hover,
+:root[data-scheme="light"] .hover\:text-accent-blue\/80:hover,
+:root[data-scheme="light"] .hover\:text-accent-blue\/90:hover {
+  color: var(--color-accent-blue);
+}
+:root[data-scheme="light"] .text-accent-cyan\/60,
+:root[data-scheme="light"] .text-accent-cyan\/70,
+:root[data-scheme="light"] .text-accent-cyan\/75,
+:root[data-scheme="light"] .text-accent-cyan\/80,
+:root[data-scheme="light"] .text-accent-cyan\/90,
+:root[data-scheme="light"] .hover\:text-accent-cyan\/60:hover,
+:root[data-scheme="light"] .hover\:text-accent-cyan\/70:hover,
+:root[data-scheme="light"] .hover\:text-accent-cyan\/75:hover,
+:root[data-scheme="light"] .hover\:text-accent-cyan\/80:hover,
+:root[data-scheme="light"] .hover\:text-accent-cyan\/90:hover {
+  color: var(--color-accent-cyan);
+}
+:root[data-scheme="light"] .text-text-base\/60,
+:root[data-scheme="light"] .text-text-base\/70,
+:root[data-scheme="light"] .text-text-base\/75,
+:root[data-scheme="light"] .text-text-base\/80,
+:root[data-scheme="light"] .text-text-base\/90 {
+  color: var(--color-text-base);
+}
+:root[data-scheme="light"] .text-text-muted\/60,
+:root[data-scheme="light"] .text-text-muted\/70,
+:root[data-scheme="light"] .text-text-muted\/75,
+:root[data-scheme="light"] .text-text-muted\/80,
+:root[data-scheme="light"] .text-text-muted\/90 {
+  color: var(--color-text-muted);
+}
+:root[data-scheme="light"] .text-text-faint\/60,
+:root[data-scheme="light"] .text-text-faint\/70,
+:root[data-scheme="light"] .text-text-faint\/75,
+:root[data-scheme="light"] .text-text-faint\/80,
+:root[data-scheme="light"] .text-text-faint\/90 {
+  color: var(--color-text-faint);
+}
+
+/* On a light palette a translucent accent tint
+   darkens the surface, and text on it fell to 3.3-4.3:1 (gold buttons, the
+   armor penalty row, the MCP cards, Delete account, tags). There the tint is
+   half as strong, at most 10 % for a resting surface, and a hover a little
+   less again (at most 12 %, so a hover over a tinted card stays under 15 %); the palette's text
+   colours reach 4.5:1 on that (src/lib/domain/palette-contrast.test.ts).
+   The near-solid button fills (/80, /85) are left alone. */
+:root[data-scheme="light"] .bg-accent-gold\/5 { background-color: color-mix(in srgb, var(--color-accent-gold) 2.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-gold\/5:hover { background-color: color-mix(in srgb, var(--color-accent-gold) 2%, transparent); }
+:root[data-scheme="light"] .bg-accent-gold\/10 { background-color: color-mix(in srgb, var(--color-accent-gold) 5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-gold\/10:hover { background-color: color-mix(in srgb, var(--color-accent-gold) 4%, transparent); }
+:root[data-scheme="light"] .bg-accent-gold\/15 { background-color: color-mix(in srgb, var(--color-accent-gold) 7.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-gold\/15:hover { background-color: color-mix(in srgb, var(--color-accent-gold) 6%, transparent); }
+:root[data-scheme="light"] .bg-accent-gold\/20 { background-color: color-mix(in srgb, var(--color-accent-gold) 10%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-gold\/20:hover { background-color: color-mix(in srgb, var(--color-accent-gold) 8%, transparent); }
+:root[data-scheme="light"] .bg-accent-gold\/25 { background-color: color-mix(in srgb, var(--color-accent-gold) 12.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-gold\/25:hover { background-color: color-mix(in srgb, var(--color-accent-gold) 10%, transparent); }
+:root[data-scheme="light"] .bg-accent-gold\/30 { background-color: color-mix(in srgb, var(--color-accent-gold) 15%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-gold\/30:hover { background-color: color-mix(in srgb, var(--color-accent-gold) 12%, transparent); }
+:root[data-scheme="light"] .bg-accent-green\/5 { background-color: color-mix(in srgb, var(--color-accent-green) 2.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-green\/5:hover { background-color: color-mix(in srgb, var(--color-accent-green) 2%, transparent); }
+:root[data-scheme="light"] .bg-accent-green\/10 { background-color: color-mix(in srgb, var(--color-accent-green) 5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-green\/10:hover { background-color: color-mix(in srgb, var(--color-accent-green) 4%, transparent); }
+:root[data-scheme="light"] .bg-accent-green\/15 { background-color: color-mix(in srgb, var(--color-accent-green) 7.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-green\/15:hover { background-color: color-mix(in srgb, var(--color-accent-green) 6%, transparent); }
+:root[data-scheme="light"] .bg-accent-green\/20 { background-color: color-mix(in srgb, var(--color-accent-green) 10%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-green\/20:hover { background-color: color-mix(in srgb, var(--color-accent-green) 8%, transparent); }
+:root[data-scheme="light"] .bg-accent-green\/25 { background-color: color-mix(in srgb, var(--color-accent-green) 12.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-green\/25:hover { background-color: color-mix(in srgb, var(--color-accent-green) 10%, transparent); }
+:root[data-scheme="light"] .bg-accent-green\/30 { background-color: color-mix(in srgb, var(--color-accent-green) 15%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-green\/30:hover { background-color: color-mix(in srgb, var(--color-accent-green) 12%, transparent); }
+:root[data-scheme="light"] .bg-accent-red\/5 { background-color: color-mix(in srgb, var(--color-accent-red) 2.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-red\/5:hover { background-color: color-mix(in srgb, var(--color-accent-red) 2%, transparent); }
+:root[data-scheme="light"] .bg-accent-red\/10 { background-color: color-mix(in srgb, var(--color-accent-red) 5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-red\/10:hover { background-color: color-mix(in srgb, var(--color-accent-red) 4%, transparent); }
+:root[data-scheme="light"] .bg-accent-red\/15 { background-color: color-mix(in srgb, var(--color-accent-red) 7.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-red\/15:hover { background-color: color-mix(in srgb, var(--color-accent-red) 6%, transparent); }
+:root[data-scheme="light"] .bg-accent-red\/20 { background-color: color-mix(in srgb, var(--color-accent-red) 10%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-red\/20:hover { background-color: color-mix(in srgb, var(--color-accent-red) 8%, transparent); }
+:root[data-scheme="light"] .bg-accent-red\/25 { background-color: color-mix(in srgb, var(--color-accent-red) 12.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-red\/25:hover { background-color: color-mix(in srgb, var(--color-accent-red) 10%, transparent); }
+:root[data-scheme="light"] .bg-accent-red\/30 { background-color: color-mix(in srgb, var(--color-accent-red) 15%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-red\/30:hover { background-color: color-mix(in srgb, var(--color-accent-red) 12%, transparent); }
+:root[data-scheme="light"] .bg-accent-purple\/5 { background-color: color-mix(in srgb, var(--color-accent-purple) 2.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-purple\/5:hover { background-color: color-mix(in srgb, var(--color-accent-purple) 2%, transparent); }
+:root[data-scheme="light"] .bg-accent-purple\/10 { background-color: color-mix(in srgb, var(--color-accent-purple) 5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-purple\/10:hover { background-color: color-mix(in srgb, var(--color-accent-purple) 4%, transparent); }
+:root[data-scheme="light"] .bg-accent-purple\/15 { background-color: color-mix(in srgb, var(--color-accent-purple) 7.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-purple\/15:hover { background-color: color-mix(in srgb, var(--color-accent-purple) 6%, transparent); }
+:root[data-scheme="light"] .bg-accent-purple\/20 { background-color: color-mix(in srgb, var(--color-accent-purple) 10%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-purple\/20:hover { background-color: color-mix(in srgb, var(--color-accent-purple) 8%, transparent); }
+:root[data-scheme="light"] .bg-accent-purple\/25 { background-color: color-mix(in srgb, var(--color-accent-purple) 12.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-purple\/25:hover { background-color: color-mix(in srgb, var(--color-accent-purple) 10%, transparent); }
+:root[data-scheme="light"] .bg-accent-purple\/30 { background-color: color-mix(in srgb, var(--color-accent-purple) 15%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-purple\/30:hover { background-color: color-mix(in srgb, var(--color-accent-purple) 12%, transparent); }
+:root[data-scheme="light"] .bg-accent-blue\/5 { background-color: color-mix(in srgb, var(--color-accent-blue) 2.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-blue\/5:hover { background-color: color-mix(in srgb, var(--color-accent-blue) 2%, transparent); }
+:root[data-scheme="light"] .bg-accent-blue\/10 { background-color: color-mix(in srgb, var(--color-accent-blue) 5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-blue\/10:hover { background-color: color-mix(in srgb, var(--color-accent-blue) 4%, transparent); }
+:root[data-scheme="light"] .bg-accent-blue\/15 { background-color: color-mix(in srgb, var(--color-accent-blue) 7.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-blue\/15:hover { background-color: color-mix(in srgb, var(--color-accent-blue) 6%, transparent); }
+:root[data-scheme="light"] .bg-accent-blue\/20 { background-color: color-mix(in srgb, var(--color-accent-blue) 10%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-blue\/20:hover { background-color: color-mix(in srgb, var(--color-accent-blue) 8%, transparent); }
+:root[data-scheme="light"] .bg-accent-blue\/25 { background-color: color-mix(in srgb, var(--color-accent-blue) 12.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-blue\/25:hover { background-color: color-mix(in srgb, var(--color-accent-blue) 10%, transparent); }
+:root[data-scheme="light"] .bg-accent-blue\/30 { background-color: color-mix(in srgb, var(--color-accent-blue) 15%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-blue\/30:hover { background-color: color-mix(in srgb, var(--color-accent-blue) 12%, transparent); }
+:root[data-scheme="light"] .bg-accent-cyan\/5 { background-color: color-mix(in srgb, var(--color-accent-cyan) 2.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-cyan\/5:hover { background-color: color-mix(in srgb, var(--color-accent-cyan) 2%, transparent); }
+:root[data-scheme="light"] .bg-accent-cyan\/10 { background-color: color-mix(in srgb, var(--color-accent-cyan) 5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-cyan\/10:hover { background-color: color-mix(in srgb, var(--color-accent-cyan) 4%, transparent); }
+:root[data-scheme="light"] .bg-accent-cyan\/15 { background-color: color-mix(in srgb, var(--color-accent-cyan) 7.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-cyan\/15:hover { background-color: color-mix(in srgb, var(--color-accent-cyan) 6%, transparent); }
+:root[data-scheme="light"] .bg-accent-cyan\/20 { background-color: color-mix(in srgb, var(--color-accent-cyan) 10%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-cyan\/20:hover { background-color: color-mix(in srgb, var(--color-accent-cyan) 8%, transparent); }
+:root[data-scheme="light"] .bg-accent-cyan\/25 { background-color: color-mix(in srgb, var(--color-accent-cyan) 12.5%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-cyan\/25:hover { background-color: color-mix(in srgb, var(--color-accent-cyan) 10%, transparent); }
+:root[data-scheme="light"] .bg-accent-cyan\/30 { background-color: color-mix(in srgb, var(--color-accent-cyan) 15%, transparent); }
+:root[data-scheme="light"] .hover\:bg-accent-cyan\/30:hover { background-color: color-mix(in srgb, var(--color-accent-cyan) 12%, transparent); }
+
+/* The top band's warm tones reach 4.5:1 on a light palette's surfaces
+   (top-band-tokens.test.ts measures them against a light palette). */
+:root[data-scheme="light"] .sheet-classic {
+  --cs-warn: #7a5a10;
+  --cs-caution: #9a4f1e;
+  --cs-food: #7d5e1a;
+  --cs-silver: #4d5563;
+  --cs-copper: #8e4520;
+}
+

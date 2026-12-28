@@ -1,0 +1,78 @@
+{
+  "campaign": {
+    "id": 77,
+    "name": "Fyren vid Kallvik",
+    "description": "Ett kort äventyr om en släckt fyr.",
+    "shop_size": "small",
+    "created_at": "2026-12-01T10:00:00.000000",
+    "deleted_at": null,
+    "share_code": "ABCD1234"
+  },
+  "sessions": [
+    {
+      "id": 902,
+      "campaign_id": 77,
+      "session_number": 5,
+      "title": "Fyren",
+      "date": "2026-12-08",
+      "location": "Kallvik",
+      "game_location": "Hemma hos Mira",
+      "status": "locked",
+      "started": true,
+      "deleted_at": null,
+      "data": {
+        "hook": "Ljuset har slocknat.",
+        "places": [{ "stashId": 102, "name": "Fyren", "visited": true }],
+        "encounters": [
+          {
+            "name": "Vakten",
+            "location": "Fyren",
+            "locationRef": { "id": 102, "name": "Fyren" },
+            "status": "completed",
+            "enemies": [{ "name": "Sjörövare", "hp": 0, "maxHp": 14, "status": "fled", "templateId": 103 }]
+          }
+        ],
+        "eventLog": [{ "text": "Sjöröveren flydde", "timestamp": "20:15" }],
+        "sessionNotes": { "summary": "Det gick bra", "wentWell": "", "improve": "", "followUp": "" }
+      }
+    },
+    {
+      "id": 901,
+      "campaign_id": 77,
+      "session_number": 2,
+      "title": "Ankomsten",
+      "date": null,
+      "location": null,
+      "game_location": null,
+      "status": "active",
+      "started": true,
+      "deleted_at": null,
+      "data": {
+        "npcs": [
+          { "stashId": 101, "name": "Vaktaren Ebbe", "status": "used", "visibleTo": ["Mira"] },
+          { "stashId": 404, "name": "Bortglömd", "status": "unused" }
+        ],
+        "items": [{ "stashId": 104, "name": "Fyrnyckeln", "found": true, "givenTo": ["Mira"], "plannedLocation": "Fyren", "plannedLocationRef": { "id": 102, "name": "Fyren" } }]
+      }
+    },
+    {
+      "id": 903,
+      "campaign_id": 77,
+      "session_number": 3,
+      "title": "Strykt",
+      "date": null,
+      "location": null,
+      "game_location": null,
+      "status": "active",
+      "started": false,
+      "deleted_at": "2026-12-05T12:00:00.000000",
+      "data": {}
+    }
+  ],
+  "stash": [
+    { "id": 101, "campaign_id": 77, "kind": "npc", "sort_order": 0, "shop_price": null, "data": { "name": "Vaktaren Ebbe", "role": "Fyrvaktare", "description": "Gammal och trött." } },
+    { "id": 102, "campaign_id": 77, "kind": "place", "sort_order": 1, "data": { "name": "Fyren", "description": "Ett vitt torn.", "wikiSlug": null } },
+    { "id": 103, "campaign_id": 77, "kind": "enemy", "sort_order": 2, "data": { "name": "Sjörövare", "maxHp": 14 } },
+    { "id": 104, "campaign_id": 77, "kind": "quest", "sort_order": 3, "data": { "name": "Fyrnyckeln", "description": "Öppnar tornet." } }
+  ]
+}
